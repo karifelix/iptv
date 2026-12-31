@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: http: https:; media-src blob: data: http: https:; connect-src http: https: data: blob:"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Kari TV</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body class="lista-aberta">
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" /></symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor" /></symbol>
+      <symbol id="i-anterior" viewBox="0 0 24 24"><path d="M6 14.5 12 8.5l6 6" /></symbol>
+      <symbol id="i-proximo" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" /></symbol>
+      <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></symbol>
+      <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" /></symbol>
+      <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" /></symbol>
+      <symbol id="i-lista" viewBox="0 0 24 24"><path d="M4 6.5h3M4 12h3M4 17.5h3M10.5 6.5H20M10.5 12H20M10.5 17.5H20" /></symbol>
+      <symbol id="i-expandir" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></symbol>
+      <symbol id="i-recolher" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></symbol>
+      <symbol id="i-janelinha" viewBox="0 0 24 24"><path d="M20 10.5V5H4v13h6.5M13.5 13.5H21V19h-7.5z" /></symbol>
+      <symbol id="i-busca" viewBox="0 0 24 24"><path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12M15 15l5 5" /></symbol>
+      <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15" /></symbol>
+      <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <aside id="painel" aria-label="Lista de canais">
+      <header class="topo">
+        <img src="icone.png" alt="" width="32" height="32" />
+        <h1>Kari TV</h1>
+        <button id="atualizar" class="icone" title="Atualizar a lista de canais" aria-label="Atualizar a lista de canais">
+          <svg><use href="#i-atualizar" /></svg>
+        </button>
+        <button id="fechar-lista" class="icone" title="Fechar a lista (L)" aria-label="Fechar a lista">
+          <svg><use href="#i-fechar" /></svg>
+        </button>
+      </header>
+
+      <label class="busca">
+        <svg><use href="#i-busca" /></svg>
+        <input id="busca" type="search" placeholder="Buscar canal" aria-label="Buscar canal" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <div class="abas" role="tablist" aria-label="Quais canais mostrar">
+        <button role="tab" data-aba="todos">Todos</button>
+        <button role="tab" data-aba="favoritos">Favoritos</button>
+        <button role="tab" data-aba="recentes">Recentes</button>
+      </div>
+
+      <div id="filtros">
+        <select id="pais" aria-label="País"></select>
+        <select id="categoria" aria-label="Categoria"></select>
+      </div>
+
+      <div id="lista" role="listbox" aria-label="Canais" tabindex="0"><div id="trilho"></div></div>
+      <div id="lista-vazia" hidden>
+        <p></p>
+        <button class="secundario"></button>
+      </div>
+      <footer id="rodape" role="status"></footer>
+    </aside>
+
+    <main id="palco">
+      <div id="tela">
+        <video id="video" playsinline></video>
+        <div id="aviso">
+          <img src="icone.png" alt="" width="88" height="88" />
+          <h2></h2>
+          <p></p>
+          <div class="acoes"></div>
+        </div>
+        <div id="carregando" hidden><span></span><p></p></div>
+      </div>
+
+      <div id="controles">
+        <button id="tocar" class="icone" disabled></button>
+        <button id="anterior" class="icone" title="Canal anterior (seta para cima)" aria-label="Canal anterior" disabled><svg><use href="#i-anterior" /></svg></button>
+        <button id="proximo" class="icone" title="Próximo canal (seta para baixo)" aria-label="Próximo canal" disabled><svg><use href="#i-proximo" /></svg></button>
+        <div class="agora">
+          <strong id="agora-nome">Nenhum canal</strong>
+          <span id="agora-info"></span>
+        </div>
+        <button id="favoritar" class="icone estrela" aria-pressed="false" disabled><svg><use href="#i-estrela" /></svg></button>
+        <select id="fonte" title="Fonte do sinal" aria-label="Fonte do sinal" hidden></select>
+        <select id="qualidade" title="Qualidade da imagem" aria-label="Qualidade da imagem" hidden></select>
+        <div class="volume">
+          <button id="mudo" class="icone"></button>
+          <input id="volume" type="range" min="0" max="1" step="0.02" aria-label="Volume" />
+        </div>
+        <button id="janelinha" class="icone" title="Janela flutuante (P)" aria-label="Janela flutuante" disabled><svg><use href="#i-janelinha" /></svg></button>
+        <button id="abrir-lista" class="com-texto" title="Lista de canais (L)" aria-expanded="true"><svg><use href="#i-lista" /></svg>Canais</button>
+        <button id="tela-cheia" class="icone"></button>
+      </div>
+    </main>
+
+    <script src="libs/hls.min.js"></script>
+    <script src="libs/mpegts.js"></script>
+    <script src="libs/dash.all.min.js"></script>
+    <script src="reprodutor.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
